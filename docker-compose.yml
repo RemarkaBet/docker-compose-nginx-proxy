@@ -1,0 +1,18 @@
+services:
+  redis:
+    image: redis:7-alpine
+    restart: always
+
+  backend:
+    build: ./backend
+    environment:
+      - REDIS_HOST=redis
+    depends_on:
+      - redis
+
+  nginx:
+    build: ./nginx
+    ports:
+     - "8080:80"
+    depends.on:
+     - backend
