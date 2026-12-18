@@ -14,5 +14,5 @@ services:
     build: ./nginx
     ports:
      - "8080:80"
-    depends.on:
+    depends_on:
      - backend
